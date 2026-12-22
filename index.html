@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en" data-theme="mono">
+  <head>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8fafd" />
+    <title>TEST · SMR — Study Material Repository</title>
+    <link rel="icon" type="image/png" href="./mascot.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400;17..18,500;17..18,700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&family=Noto+Color+Emoji&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      @layer legacy {
+        #catalogue-mode {
+          justify-content: flex-start;
+          margin: 0 0 20px;
+          gap: 8px;
+        }
+        .browse-folder {
+          display: inline-flex;
+          margin: 8px;
+          padding: 24px;
+          min-height: 76px;
+          min-width: min(240px, 90%);
+          text-align: left;
+        }
+        dialog.account-dialog form {
+          display: grid;
+          gap: 16px;
+        }
+        dialog.account-dialog form label {
+          display: grid;
+          gap: 8px;
+        }
+        #fund-presets {
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 8px;
+        }
+        @media (max-width: 600px) {
+          .browse-folder {
+            width: 100%;
+            margin: 6px 0;
+            min-width: 0;
+          }
+        }
+        .catalogue-location {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 20px;
+          font-size: 13px;
+        }
+        .catalogue-back,
+        .catalogue-crumb {
+          border: 0;
+          background: transparent;
+          color: #344b75;
+          font: inherit;
+          cursor: pointer;
+          padding: 10px 6px;
+          border-radius: 10px;
+        }
+        .catalogue-back {
+          margin-right: 12px;
+          background: #e4eaf6;
+          padding: 10px 16px;
+        }
+        .catalogue-crumb[aria-current] {
+          color: #202124;
+          font-weight: 600;
+        }
+        .catalogue-section-title {
+          font-size: 24px;
+          margin: 0 0 24px;
+          line-height: 1.4;
+        }
+        .catalogue-card-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+          gap: 20px;
+        }
+        .classroom-card {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 28px;
+          min-height: 168px;
+          padding: 24px;
+          border: 0;
+          border-radius: 18px;
+          background: var(--card-bg, #dce9ff);
+          color: var(--card-fg, #163c70);
+          font:
+            500 21px/1.4 'Google Sans',
+            sans-serif;
+          text-align: left;
+          cursor: pointer;
+          transition:
+            transform 0.15s,
+            box-shadow 0.15s;
+          overflow-wrap: anywhere;
+        }
+        .classroom-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 5px 14px #25375a18;
+        }
+        .classroom-card:focus-visible {
+          outline: 3px solid #4466bc;
+          outline-offset: 3px;
+        }
+        .classroom-card[data-tone='1'] {
+          --card-bg: #d8eee6;
+          --card-fg: #185344;
+        }
+        .classroom-card[data-tone='2'] {
+          --card-bg: #ece1f6;
+          --card-fg: #583578;
+        }
+        .classroom-card[data-tone='3'] {
+          --card-bg: #ffe6d5;
+          --card-fg: #743c1b;
+        }
+        .classroom-card[data-tone='4'] {
+          --card-bg: #d7edf0;
+          --card-fg: #18515b;
+        }
+        .classroom-card[data-tone='5'] {
+          --card-bg: #f5dfe8;
+          --card-fg: #743650;
+        }
+        .classroom-card-caption {
+          font:
+            400 13px/1.4 'Google Sans',
+            sans-serif;
+        }
+        .unit-content > .tree-node-folder {
+          margin: 12px 0 24px;
+        }
+        .unit-content > .tree-node-folder > .tree-row {
+          border-bottom: 1px solid #d9dfe8;
+          padding-top: 12px;
+          padding-bottom: 12px;
+          color: #325a85;
+          font-size: 18px;
+        }
+        @media (max-width: 600px) {
+          .catalogue-card-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+          }
+          .classroom-card {
+            min-height: 125px;
+            padding: 20px;
+            font-size: 20px;
+            gap: 18px;
+          }
+          .catalogue-section-title {
+            font-size: 21px;
+          }
+          .catalogue-location {
+            gap: 3px;
+          }
+        }
+      }
+    </style>
+    <link rel="license" href="./artwork-credits.txt" title="Artwork credits" />
+
+    <link rel="stylesheet" href="./assets/legacy.css?v=20261109-emoji" />
+    <link rel="stylesheet" href="./assets/material.css?v=20261204-repository" />
+    <link rel="stylesheet" href="./assets/theme.css?v=20261104-task-fixes" />
+  </head>
+  <body><div style="text-align:center;background:#ffe39c;color:#34260b;padding:6px;font:600 13px system-ui">SMR testing · Sample data only · Changes reset on refresh</div>
+    <nav class="app-navigation" aria-label="Main navigation">
+      <button data-view="top" aria-current="page">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>Catalogue
+      </button>
+      <button data-view="contribute">
+        <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>Contribute
+      </button>
+      <button data-view="chat">
+        <span class="material-symbols-outlined" aria-hidden="true">forum</span>Chat
+      </button>
+      <button data-view="activity">
+        <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>Account
+      </button>
+    </nav>
+    <main class="app-shell">
+      <header class="top-bar">
+        <a class="brand" href="#top" aria-label="SMR home"
+          ><img class="brand-mascot" src="./mascot.png" alt="" width="40" height="40" /><span
+            >SMR</span
+          ></a
+        >
+        <label class="search" for="catalogue-search"
+          ><span class="material-symbols-outlined" aria-hidden="true">search</span
+          ><input
+            id="catalogue-search"
+            type="search"
+            placeholder="Search materials"
+            autocomplete="off"
+        /></label>
+      </header>
+      <section class="catalogue-layout" id="top" aria-label="Course catalogue">
+        <section class="catalogue-card">
+          <div class="catalogue-card-heading">
+            <div>
+              <p class="eyebrow">Catalogue</p>
+              <h1>Computer Science</h1>
+            </div>
+            <div class="catalogue-actions">
+              <span class="sync-status" id="sync-status"
+                ><span class="spinner" role="status" aria-label="Loading catalogue"></span></span
+              ><button
+                class="icon-button"
+                id="expand-all"
+                type="button"
+                aria-label="Expand all folders"
+                title="Expand all folders"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">unfold_more</span>
+              </button>
+            </div>
+          </div>
+          <div class="legend" aria-label="Link legend">
+            <span><i class="legend-open"></i>Available</span
+            ><span><i class="legend-restricted"></i>Request with coins</span>
+          </div>
+          <div id="catalogue-tree" class="catalogue-tree" role="tree">
+            <span class="spinner" role="status" aria-label="Loading catalogue"></span>
+          </div>
+          <p id="empty-state" class="empty-state" hidden>No matching material found.</p>
+        </section>
+      </section>
+      <section class="workspace-panel" id="contribute" hidden aria-labelledby="contribute-heading">
+        <div class="workspace-heading">
+          <div>
+            <h1 id="contribute-heading">Community</h1>
+            <p>Contribute material, complete useful work and review your year’s submissions.</p>
+          </div>
+          <div class="workspace-actions">
+            <button class="tonal-button" id="contribute-button" type="button">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>Submit material</button
+            ><button id="propose-task" class="tonal-button">
+              <span class="material-symbols-outlined" aria-hidden="true">assignment_add</span
+              >Propose task
+            </button>
+            <form id="year-form" class="task-form">
+              <label
+                >Your academic year<select id="review-year" required>
+                  <option value="">Choose your year</option>
+                  <option value="1">Year 1</option>
+                  <option value="2">Year 2</option>
+                  <option value="3">Year 3</option>
+                  <option value="4">Year 4</option>
+                </select></label
+              ><button class="tonal-button" type="submit">Save year</button>
+            </form>
+          </div>
+        </div>
+
+        <p id="review-status" role="status" aria-live="polite"></p>
+        <div class="contribution-columns">
+          <section class="contribution-section">
+            <h2>Your submissions</h2>
+            <div id="submission-list"></div>
+          </section>
+          <section class="contribution-section">
+            <h2>For you to review</h2>
+            <label id="review-filter-label" hidden
+              >Review year
+              <select id="review-filter" aria-label="Review year" data-native>
+                <option value="">All years</option>
+                <option value="1">Year 1</option>
+                <option value="2">Year 2</option>
+                <option value="3">Year 3</option>
+                <option value="4">Year 4</option>
+              </select>
+            </label>
+            <p id="review-filter-empty" hidden>No matching submissions for this year.</p>
+            <div id="review-list"></div>
+          </section>
+        </div>
+      </section>
+      <section
+        class="workspace-panel embedded-tasks"
+        id="tasks"
+        hidden
+        aria-labelledby="tasks-heading"
+      >
+        <h2 id="tasks-heading">Community tasks</h2>
+        <p>
+          Three supporters activate a task. Standard work receives a treasury-funded reward; members
+          can add more.
+        </p>
+        <p id="community-status" role="status" aria-live="polite"></p>
+        <div id="community-list"></div>
+      </section>
+      <section class="workspace-panel" id="lending" hidden>
+        <div class="workspace-heading">
+          <div>
+            <h1>Coinflip</h1>
+            <p>Match another member’s stake. A 2-coin burn fee applies only to the creator.</p>
+          </div>
+          <button id="create-coinflip" class="tonal-button" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">casino</span>Create wager
+          </button>
+        </div>
+        <p id="coinflip-status" role="status"></p>
+        <div id="coinflip-list"></div>
+        <section class="coinflip-recent">
+          <h2>Your recent flips</h2>
+          <div id="coinflip-recent"></div>
+        </section>
+      </section>
+      <section class="workspace-panel" id="chat" hidden>
+        <div class="workspace-heading">
+          <div>
+            <h1>Chat</h1>
+            <p>
+              Direct messages refresh periodically. Message content is visible only to the two
+              members.
+            </p>
+          </div>
+        </div>
+        <div class="chat-layout">
+          <aside>
+            <form id="chat-peer-form" class="task-form">
+              <label
+                >UoN username or email<input id="chat-peer" autocomplete="off" required /></label
+              ><button class="tonal-button" type="submit">Open conversation</button>
+            </form>
+            <div id="chat-contacts"></div>
+          </aside>
+          <section class="chat-thread">
+            <div id="chat-messages"><p>Choose a conversation.</p></div>
+            <form id="chat-form" class="task-form" hidden>
+              <label
+                >Message<textarea
+                  id="chat-body"
+                  maxlength="1000"
+                  rows="3"
+                  required
+                ></textarea></label
+              ><button class="tonal-button" type="submit">Send</button>
+            </form>
+          </section>
+        </div>
+      </section>
+      <section class="workspace-panel" id="activity" hidden aria-labelledby="activity-heading">
+        <div class="workspace-heading">
+          <h1 id="activity-heading">Account</h1>
+          <button id="activity-account" class="tonal-button">Sign in or manage account</button>
+        </div>
+        <div class="balance-summary">
+          <div>
+            <p class="eyebrow">Available coins</p>
+            <strong id="activity-balance">—</strong>
+          </div>
+          <div id="treasury-summary" hidden>
+            <p class="eyebrow">Repository treasury</p>
+            <strong id="treasury-balance">—</strong>
+          </div>
+          <div>
+            <p class="eyebrow">Drive delivery address</p>
+            <p id="activity-email"></p>
+          </div>
+        </div>
+        <section class="account-action-card">
+          <h2>Send coins</h2>
+          <form id="send-coins-form" class="task-form">
+            <label
+              >Friend’s school email address<input
+                id="coin-recipient"
+                type="email"
+                pattern="[^@ ]+@students\.uonbi\.ac\.ke"
+                placeholder="name@students.uonbi.ac.ke"
+                autocomplete="off"
+                required /></label
+            ><label
+              >Coins<select id="coin-preset">
+                <option>1</option>
+                <option>2</option>
+                <option>5</option>
+                <option>10</option>
+                <option value="custom">Custom</option>
+              </select></label
+            ><label id="custom-coins" hidden
+              >Custom amount<input
+                id="coin-amount"
+                value="1"
+                type="number"
+                min="0.001"
+                step="0.001"
+                required /></label
+            ><button class="tonal-button" type="submit">Send coins</button>
+          </form>
+        </section>
+        <section class="admin-tools" aria-label="Administration">
+          <h2>Administration</h2>
+          <div id="admin-tools"></div>
+        </section>
+        <section class="request-history">
+          <h2>File requests</h2>
+          <p class="dialog-copy">
+            Newest first. Imported successful records help prioritize live verification; current
+            Drive permission determines whether a file is available.
+          </p>
+          <p id="history-status" role="status"></p>
+          <div id="history-list"></div>
+          <button id="history-more" class="text-button" hidden>Older records</button>
+        </section>
+      </section>
+      <section id="dashboard" class="workspace-panel" hidden aria-labelledby="dashboard-title">
+        <a href="#activity" class="text-button">Back to account</a>
+        <h1 id="dashboard-title" tabindex="-1">Repository dashboard</h1>
+        <div id="dashboard-content">
+          <p>Dashboard data is available to signed-in administrators.</p>
+        </div>
+      </section>
+    </main>
+    <dialog id="folder-picker" class="account-dialog">
+      <div class="dialog-header">
+        <h2>Choose a destination</h2>
+        <button id="close-picker" class="icon-button" aria-label="Close">×</button>
+      </div>
+      <p id="picker-path"></p>
+      <button id="picker-back" class="text-button">Back a level</button>
+      <div id="picker-folders"></div>
+      <button id="picker-use" class="tonal-button">Use this folder</button>
+    </dialog>
+    <dialog id="fund-dialog" class="account-dialog">
+      <div class="dialog-header">
+        <h2>Add to reward</h2>
+        <button id="close-fund" class="icon-button" aria-label="Close">×</button>
+      </div>
+      <p id="fund-task"></p>
+      <p>
+        Adding coins makes this task more rewarding and encourages someone to complete it sooner.
+        The reward goes to the first approved submission. You can withdraw your contribution before
+        completion.
+      </p>
+      <form id="fund-form" class="task-form">
+        <label
+          >Coins<input id="fund-amount" type="number" min="0.001" step="0.001" required /></label
+        ><button class="tonal-button" type="submit">Add coins</button>
+      </form>
+      <p id="fund-status" role="status"></p>
+    </dialog>
+    <dialog id="coinflip-dialog" class="account-dialog">
+      <div class="dialog-header">
+        <h2>Create coinflip</h2>
+        <button id="close-coinflip" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="coinflip-form" class="task-form">
+        <label
+          >Stake<input id="coinflip-stake" type="number" min="0.001" step="0.001" required /></label
+        ><label
+          >Choose your side<select id="coinflip-side">
+            <option value="heads">Heads</option>
+            <option value="tails">Tails</option>
+          </select></label
+        >
+        <p class="dialog-copy">
+          The stake plus a non-refundable 2-coin burn fee is held when you create the wager.
+        </p>
+        <button class="tonal-button" type="submit">Create wager</button>
+      </form>
+      <p id="coinflip-form-status" role="status"></p>
+    </dialog>
+    <dialog id="profile-dialog" class="account-dialog">
+      <div class="dialog-header">
+        <h2>Member profile</h2>
+        <button id="close-profile" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+      <section id="profile-content" class="profile-summary"></section>
+      <form id="privacy-settings" class="task-form" hidden>
+        <h3>Profile privacy</h3>
+        <p class="dialog-copy">All profile statistics are hidden unless you choose to show them.</p>
+        <label class="privacy-switch"
+          ><input id="privacy-balance" type="checkbox" /> Show coin balance</label
+        ><label class="privacy-switch"
+          ><input id="privacy-submissions" type="checkbox" /> Show total submissions</label
+        ><label class="privacy-switch"
+          ><input id="privacy-completed_tasks" type="checkbox" /> Show completed tasks</label
+        ><button class="tonal-button" type="submit">Save privacy</button>
+      </form>
+    </dialog>
+    <dialog id="task-dialog" class="account-dialog" aria-labelledby="task-title">
+      <div class="dialog-header">
+        <h2 id="task-title">Propose a task</h2>
+        <button id="close-task" class="icon-button" type="button" aria-label="Close task proposal">
+          ×
+        </button>
+      </div>
+      <p id="task-destination" class="dialog-copy"></p>
+      <form id="task-form" class="task-form">
+        <label
+          >Task type<select id="task-type" required>
+            <option value="book">Find a book — 10 coins</option>
+            <option value="pdf_to_doc">Convert PDF to Doc or Markdown — 10 coins</option>
+            <option value="compile_slides">Compile slides — 10 coins</option>
+            <option value="past_paper">Find a past paper — 20 coins</option>
+            <option value="special_exam">Find a supplementary or special exam — 30 coins</option>
+            <option value="other">Other community task — member funded</option>
+          </select></label
+        >
+        <label
+          >What needs doing?<input
+            id="task-name"
+            minlength="5"
+            maxlength="180"
+            required
+            placeholder="e.g. Combine this semester’s slides into one PDF"
+        /></label>
+        <label
+          >Describe the result you need<textarea
+            id="task-note"
+            maxlength="1000"
+            rows="3"
+            required
+          ></textarea>
+        </label>
+        <label
+          >Semester<select id="task-semester">
+            <option value="general">General — any year</option>
+            <option value="1.1">Year 1 · Semester 1 (#1.1)</option>
+            <option value="1.2">Year 1 · Semester 2 (#1.2)</option>
+            <option value="2.1">Year 2 · Semester 1 (#2.1)</option>
+            <option value="2.2">Year 2 · Semester 2 (#2.2)</option>
+            <option value="3.1">Year 3 · Semester 1 (#3.1)</option>
+            <option value="3.2">Year 3 · Semester 2 (#3.2)</option>
+            <option value="4.1">Year 4 · Semester 1 (#4.1)</option>
+            <option value="4.2">Year 4 · Semester 2 (#4.2)</option>
+          </select></label
+        ><label
+          >Unit or other tags<input
+            id="task-proposal-tags"
+            placeholder="e.g. csc201, proofreading"
+            maxlength="400"
+        /></label>
+        <button class="tonal-button" type="submit">Propose task</button>
+      </form>
+      <p id="task-status" role="status" aria-live="polite"></p>
+    </dialog>
+    <dialog id="account-dialog" class="account-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Your SMR account</h2>
+        <button class="icon-button" id="close-dialog" type="button" aria-label="Close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="account-home" class="dialog-actions">
+        <button class="tonal-button" id="show-login" type="button">Sign in</button
+        ><button class="text-button" id="show-signup" type="button">Create account</button>
+      </div>
+      <form id="login-form" class="auth-form" hidden>
+        <label
+          >UoN username<span class="school-input"
+            ><input
+              id="login-email"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+            /><span>@students.uonbi.ac.ke</span></span
+          ></label
+        ><label
+          >Password<input
+            id="login-password"
+            type="password"
+            autocomplete="current-password"
+            minlength="10"
+            required /></label
+        ><button class="tonal-button" type="submit">Sign in</button
+        ><button class="text-button" id="use-login-code" type="button">
+          Set a password with email code</button
+        ><button class="text-button back-button" type="button">Back</button>
+      </form>
+      <form id="login-code-form" class="auth-form" hidden>
+        <label
+          >Verification code<input
+            id="login-code"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+        /></label>
+        <p class="form-help">You only need this once to set your password.</p>
+        <button class="tonal-button" type="submit">Continue</button
+        ><button class="text-button back-button" type="button">Back</button>
+      </form>
+      <form id="school-form" class="auth-form" hidden>
+        <label
+          >UoN username<span class="school-input"
+            ><input
+              id="school-email"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+            /><span>@students.uonbi.ac.ke</span></span
+          ></label
+        >
+        <p class="form-help">Your school email is your account and your default delivery email.</p>
+        <button class="tonal-button" type="submit">Send code</button
+        ><button class="text-button back-button" type="button">Back</button>
+      </form>
+      <form id="school-code-form" class="auth-form" hidden>
+        <label
+          >School verification code<input
+            id="school-code"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+        /></label>
+        <p class="form-help">This confirms that the school username belongs to you.</p>
+        <button class="tonal-button" type="submit">Verify school email</button
+        ><button class="text-button back-button" type="button">Back</button>
+      </form>
+      <form id="password-setup-form" class="auth-form" hidden>
+        <label
+          >Create password<input
+            id="password-setup"
+            type="password"
+            autocomplete="new-password"
+            minlength="10"
+            required /></label
+        ><label
+          >Confirm password<input
+            id="password-confirm"
+            type="password"
+            autocomplete="new-password"
+            minlength="10"
+            required
+        /></label>
+        <p class="form-help">
+          Use at least 10 characters. You will use this instead of email codes from now on.
+        </p>
+        <button class="tonal-button" type="submit">Save password</button>
+      </form>
+      <div id="signed-in-panel" class="auth-form" hidden>
+        <p class="signed-in-email" id="signed-in-email"></p>
+        <button class="tonal-button" id="show-history" type="button">File request history</button
+        ><button class="text-button" id="sign-out" type="button">Sign out</button>
+      </div>
+      <p class="form-message" id="form-message" aria-live="polite"></p>
+    </dialog>
+    <dialog
+      id="request-dialog"
+      class="account-dialog request-dialog"
+      aria-labelledby="request-title"
+    >
+      <div class="dialog-header">
+        <h2 id="request-title">Request access</h2>
+        <button class="icon-button" id="close-request-dialog" type="button" aria-label="Close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="request-summary" id="request-summary"></p>
+      <p class="dialog-copy" id="request-detail"></p>
+      <div class="request-progress" id="request-progress" role="status" aria-live="polite" hidden>
+        <span class="request-progress-orb" aria-hidden="true"></span
+        ><span id="request-progress-message">Checking access…</span>
+      </div>
+      <div class="request-actions">
+        <button class="text-button" id="cancel-request" type="button">Cancel</button
+        ><button class="tonal-button" id="confirm-request" type="button">Request access</button>
+      </div>
+    </dialog>
+    <dialog
+      id="contribution-dialog"
+      class="account-dialog contribution-dialog"
+      aria-labelledby="contribution-title"
+    >
+      <div class="dialog-header">
+        <h2 id="contribution-title">Contribute material</h2>
+        <button class="icon-button" id="close-contribution-dialog" type="button" aria-label="Close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="contribution-form" class="auth-form contribution-form">
+        <div id="contribution-source-step">
+          <div class="submission-methods" role="group" aria-label="Material source">
+            <button type="button" id="use-upload" aria-pressed="true">Upload file</button>
+            <button type="button" id="use-link" aria-pressed="false">Use a link</button>
+          </div>
+          <div id="upload-fields">
+            <input id="contribution-file" type="file" hidden />
+            <button id="choose-contribution-file" type="button" class="upload-dropzone">
+              <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+              <span id="upload-file-label">Drop a file here or choose a file</span>
+            </button>
+            <button id="remove-contribution-file" class="text-button" type="button" hidden>
+              Remove file
+            </button>
+          </div>
+          <label id="contribution-link-field" hidden
+            >Material link<input
+              id="contribution-url"
+              type="url"
+              inputmode="url"
+              placeholder="https://…"
+              autocomplete="url"
+          /></label>
+          <button class="tonal-button" id="contribution-next" type="button">Next</button>
+        </div>
+        <div id="contribution-details-step" hidden>
+          <label
+            >Material title<input
+              id="contribution-title-input"
+              maxlength="180"
+              autocomplete="off"
+              required
+          /></label>
+          <p class="contribution-destination">
+            <span class="material-symbols-outlined" aria-hidden="true">folder</span
+            ><span id="contribution-target-path">No folder selected</span>
+          </p>
+          <button class="text-button" id="contribution-choose-folder" type="button">
+            Choose folder (optional)
+          </button>
+          <button class="text-button" id="contribution-clear-folder" type="button" hidden>
+            Let reviewers choose
+          </button>
+          <button
+            class="text-button"
+            id="contribution-suggest-folder"
+            type="button"
+            hidden
+          ></button>
+          <label
+            >Note for reviewers <span class="optional-label">optional</span
+            ><textarea id="contribution-note" maxlength="1000" rows="3"></textarea>
+          </label>
+          <p class="form-help" id="contribution-source-help">
+            Reviewers can choose a folder if you skip this.
+          </p>
+          <button class="text-button" id="contribution-back" type="button">Back</button>
+          <button class="tonal-button" type="submit">Submit for review</button>
+        </div>
+      </form>
+      <p class="form-message" id="contribution-message" aria-live="polite"></p>
+    </dialog>
+    <div id="tree-menu" class="tree-menu" role="menu" aria-label="Catalogue actions" hidden>
+      <button id="tree-menu-open" type="button" role="menuitem">
+        <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span
+        ><span>Open file</span>
+      </button>
+      <button id="tree-menu-request" type="button" role="menuitem">
+        <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span
+        ><span>Request this file</span>
+      </button>
+      <button id="tree-menu-contribute" type="button" role="menuitem">
+        <span class="material-symbols-outlined" aria-hidden="true">add_circle</span
+        ><span>Contribute here</span>
+      </button>
+      <button id="tree-menu-task" type="button" role="menuitem">
+        <span class="material-symbols-outlined" aria-hidden="true">assignment</span>Propose a task
+        here
+      </button>
+      <button id="tree-menu-toggle" type="button" role="menuitem">
+        <span class="material-symbols-outlined" aria-hidden="true">expand_less</span
+        ><span>Collapse this folder</span>
+      </button>
+      <button id="tree-menu-collapse-level" type="button" role="menuitem">
+        <span class="material-symbols-outlined" aria-hidden="true">unfold_less</span
+        ><span>Collapse folders at this level</span>
+      </button>
+      <button id="tree-menu-expand-level" type="button" role="menuitem">
+        <span class="material-symbols-outlined" aria-hidden="true">unfold_more</span
+        ><span>Expand folders at this level</span>
+      </button>
+      <button id="tree-menu-admin" type="button" role="menuitem" hidden>
+        <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span
+        ><span>Manage in SMR</span>
+      </button>
+    </div>
+    <dialog id="admin-drive-dialog" class="account-dialog">
+      <div class="dialog-header">
+        <h2>Manage Drive item</h2>
+        <button id="close-admin-drive" class="icon-button" type="button" aria-label="Close">
+          ×
+        </button>
+      </div>
+      <p id="admin-drive-node" class="dialog-copy"></p>
+      <div id="admin-drive-actions" class="task-form">
+        <label
+          ><span id="admin-drive-name-label">Name</span
+          ><input id="admin-drive-name" maxlength="180" required
+        /></label>
+        <div class="admin-action-row">
+          <button id="admin-drive-rename" class="tonal-button" type="button">Rename</button
+          ><button id="admin-drive-create" class="tonal-button" type="button">
+            Create folder here
+          </button>
+          <button id="admin-drive-archive" class="tonal-button" type="button">
+            Move to Archived
+          </button>
+        </div>
+        <label>Person’s email<input id="admin-drive-email" type="email" /></label
+        ><label
+          >Access<select id="admin-drive-role">
+            <option value="viewer">Viewer</option>
+            <option value="editor">Editor</option>
+          </select></label
+        >
+        <div class="admin-action-row">
+          <button id="admin-drive-grant" class="tonal-button" type="button">Grant access</button
+          ><button id="admin-drive-revoke" class="text-button" type="button">Remove access</button
+          ><button id="admin-drive-permissions" class="text-button" type="button">
+            List access
+          </button>
+        </div>
+        <label id="admin-drive-copy"
+          >Source file ID to copy or shortcut<input id="admin-drive-source"
+        /></label>
+        <div class="admin-action-row">
+          <button id="admin-drive-shortcut" class="text-button" type="button">
+            Create shortcut</button
+          ><button id="admin-drive-trash" class="text-button destructive" type="button">
+            Move to trash
+          </button>
+        </div>
+      </div>
+      <p id="admin-drive-status" class="form-message" role="status"></p>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="./config.js?v=20260927-admin"></script>
+    <script src="./search.js?v=20261014"></script>
+    <script src="./assets/material.js?v=20261104-task-fixes"></script>
+    <script src="./chat-ui.js?v=20261205"></script>
+    <script src="./motion.js?v=20261031-uniform"></script>
+    <script src="dashboard-charts.js?v=20261204"></script>
+    <script src="website-extras.js?v=20261204-dashboard"></script>
+    <script src="./catalogue-model.js?v=20261222"></script>
+    <script src="./requests.js?v=20261222"></script>
+    <script src="./app.js?v=20261222"></script>
+    <script src="./controls.js?v=20261204"></script>
+    <script src="./ui-components.js?v=20261204"></script>
+    <script src="./site-header.js?v=20261031-uniform"></script>
+  </body>
+</html>
